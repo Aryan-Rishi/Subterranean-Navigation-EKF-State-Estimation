@@ -24,11 +24,42 @@ On the eight training datasets, the filter runs forward only, with no smoother:
 
 The same estimator handles both tasks. Nothing in it branches on which task is running.
 
+### Trajectory plots
+
+Each plot compares the EKF estimate (red dashed line) with ground truth (blue solid line).
+
+**Task 1: straight-line runs**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/figures/task1_1.png" width="400" alt="Task 1-1 trajectory"><br>Task 1-1: RMSE 10.6 mm</td>
+    <td align="center"><img src="docs/figures/task1_2.png" width="400" alt="Task 1-2 trajectory"><br>Task 1-2: RMSE 9.6 mm</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/figures/task1_3.png" width="400" alt="Task 1-3 trajectory"><br>Task 1-3: RMSE 9.7 mm</td>
+    <td align="center"><img src="docs/figures/task1_4.png" width="400" alt="Task 1-4 trajectory"><br>Task 1-4: RMSE 10.8 mm</td>
+  </tr>
+</table>
+
+**Task 2: circuit runs**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/figures/task2_1.png" width="400" alt="Task 2-1 trajectory"><br>Task 2-1: RMSE 11.7 mm</td>
+    <td align="center"><img src="docs/figures/task2_2.png" width="400" alt="Task 2-2 trajectory"><br>Task 2-2: RMSE 12.9 mm</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/figures/task2_3.png" width="400" alt="Task 2-3 trajectory with estimated arena box"><br>Task 2-3: RMSE 17.5 mm. This plot also shows the arena box estimated from the sensors.</td>
+    <td align="center"><img src="docs/figures/task2_4.png" width="400" alt="Task 2-4 trajectory"><br>Task 2-4: RMSE 18.2 mm. The largest errors come on gentle corners.</td>
+  </tr>
+</table>
+
 ## Repository contents
 
 ```
 .
 ├── ekf_simu2.slx        # Simulink model; the EKF is the "MATLAB Function3" block (myEKF)
+├── docs/figures/        # trajectory plots from the project report
 └── Training Data v2/
     ├── calib1_rotate.mat, calib2_straight.mat   # calibration recordings
     ├── task1_*.mat                              # Task 1: straight-line runs
