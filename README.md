@@ -4,6 +4,18 @@ A six-state Extended Kalman Filter that estimates a ground robot's 2D position a
 
 Built for the UCL COMP0217 Subterranean Navigation Project by Aryan Rishi, Arzaan Kapadia, Mehul Chourasia and Peter Neville.
 
+[Project page](https://www.aryanrishi.com/projects/subterranean) · [Technical report (PDF)](https://www.aryanrishi.com/reports/subterranean-ekf.pdf)
+
+<p align="center">
+  <img src="docs/figures/dataCollectionRobot.webp" alt="Mecanum-wheel mobile base carrying an STM32 Nucleo board with IMU, magnetometer and three Time-of-Flight sensors" width="480">
+  <br>
+  <em>The test platform: an STM32 Nucleo sensor stack on a mecanum-wheel base.</em>
+</p>
+
+| **10.2 mm** | **15.1 mm** | **0** |
+|:---:|:---:|:---:|
+| mean position error (RMSE) on the straight-line runs | mean position error on the circuit runs, including full 360° turns | ground-truth inputs at runtime: the filter initialises itself from its own sensors |
+
 ## Results
 
 On the eight training datasets, the filter runs forward only, with no smoother:
@@ -59,7 +71,7 @@ Each plot compares the EKF estimate (red dashed line) with ground truth (blue so
 ```
 .
 ├── ekf_simu2.slx        # Simulink model; the EKF is the "MATLAB Function3" block (myEKF)
-├── docs/figures/        # trajectory plots from the project report
+├── docs/figures/        # trajectory plots from the project report, robot and arena images
 └── Training Data v2/
     ├── calib1_rotate.mat, calib2_straight.mat   # calibration recordings
     ├── task1_*.mat                              # Task 1: straight-line runs
@@ -89,6 +101,18 @@ The EKF block takes one sample per call with a fixed 5 ms timestep (200 Hz), so 
 
 ## How it works
 
+```mermaid
+flowchart LR
+    IMU --> Predict --> Gate{Mag gate} --> Mag[Mag update] --> ToF["ToF update<br/>(wall model)"]
+    ToF --> Head[Heading<br/>constraints] --> ZUPT --> State(["State (x, y, ψ)"])
+```
+
+<p align="center">
+  <img src="docs/figures/arenaMapping.webp" alt="Plan of the arena showing the walls and the robot's Time-of-Flight sensor rays" width="380">
+  <br>
+  <em>The arena: range sensors measure distance to known walls.</em>
+</p>
+
 ### State and motion model
 
 ```
@@ -106,6 +130,9 @@ x = [x, y, ψ, vx, vy, b_gx]ᵀ
 
 ### Measurement updates
 
+<details>
+<summary>Magnetometer checks, ToF gating and heading constraints, zero-velocity updates and arena bounding</summary>
+
 1. **Magnetometer:** a heading update that fires only when a new magnetometer reading arrives. Three checks decide whether the magnetometer can be trusted:
    - how much the innovation varies over a rolling buffer
    - whether the heading change from the magnetometer matches the change from the gyro
@@ -119,6 +146,8 @@ x = [x, y, ψ, vx, vy, b_gx]ᵀ
 4. **Soft arena bounding:** a pseudo-measurement pushes the estimate back inside the arena if it drifts outside the walls.
 
 Every sensor is logged at 200 Hz using zero-order hold (each value is repeated until the next real reading), but the real sensor rates are lower: IMU 104 Hz, magnetometer 50 Hz, ToF 10 Hz. The filter detects new readings by checking whether the value has changed. A helper, `updateAwareVar`, ignores repeated samples when it computes variances. Without it, the variance comes out too low and the ZUPT fires during slow motion.
+
+</details>
 
 ### Key finding: the wall model matters most
 
