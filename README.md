@@ -101,11 +101,9 @@ The EKF block takes one sample per call with a fixed 5 ms timestep (200 Hz), so 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    IMU --> Predict --> Gate{Mag gate} --> Mag[Mag update] --> ToF["ToF update<br/>(wall model)"]
-    ToF --> Head[Heading<br/>constraints] --> ZUPT --> State(["State (x, y, ψ)"])
-```
+<p align="center">
+  <img src="docs/figures/filter_loop.svg" alt="Filter loop: IMU, predict, magnetometer gate, magnetometer update, ToF update against the wall model, heading constraints, zero-velocity update, state (x, y, ψ)" width="800">
+</p>
 
 <p align="center">
   <img src="docs/figures/arenaMapping.webp" alt="Plan of the arena showing the walls and the robot's Time-of-Flight sensor rays" width="380">

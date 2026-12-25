@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="Filter loop: IMU, Predict, Mag gate, Mag update, ToF update (wall model), Heading constraints, ZUPT, State (x, y, ψ)"><style>.dg-bx{fill:#121214;stroke:#3A3A40}.dg-gate{stroke-dasharray:5 4;stroke:#8B8B90}.dg-out{stroke:#EDEDED}.dg-tx{fill:#EDEDED;font:500 17px Inter,Segoe UI,Helvetica,Arial,sans-serif;text-anchor:middle}.dg-sm{fill:#8B8B90;font:14px Inter,Segoe UI,Helvetica,Arial,sans-serif;text-anchor:middle}.dg-ln{fill:none;stroke:#8B8B90;stroke-width:1.5}.dg-ah{fill:#8B8B90}</style><rect width="1000" height="250" fill="#0B0B0C"/>
+            <defs><marker id="ekf-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-ah"/></marker></defs>
+            <g class="dg-ln" marker-end="url(#ekf-ah)">
+              <path d="M200 70H250"/><path d="M450 70H500"/><path d="M700 70H750"/>
+              <path d="M850 100V125H150V150"/>
+              <path d="M250 180H300"/><path d="M500 180H550"/><path d="M700 180H750"/>
+            </g>
+            <rect class="dg-bx" x="50" y="40" width="150" height="60"/><text class="dg-tx" x="125" y="76">IMU</text>
+            <rect class="dg-bx" x="250" y="40" width="200" height="60"/><text class="dg-tx" x="350" y="76">Predict</text>
+            <rect class="dg-bx dg-gate" x="500" y="40" width="200" height="60"/><text class="dg-tx" x="600" y="76">Mag gate</text>
+            <rect class="dg-bx" x="750" y="40" width="200" height="60"/><text class="dg-tx" x="850" y="76">Mag update</text>
+            <rect class="dg-bx" x="50" y="150" width="200" height="60"/><text class="dg-tx" x="150" y="178">ToF update</text><text class="dg-sm" x="150" y="198">(wall model)</text>
+            <rect class="dg-bx" x="300" y="150" width="200" height="60"/><text class="dg-tx" x="400" y="178">Heading</text><text class="dg-tx" x="400" y="200">constraints</text>
+            <rect class="dg-bx" x="550" y="150" width="150" height="60"/><text class="dg-tx" x="625" y="186">ZUPT</text>
+            <rect class="dg-bx dg-out" x="750" y="150" width="200" height="60"/><text class="dg-tx" x="850" y="186">State (x, y, ψ)</text>
+          </svg>
